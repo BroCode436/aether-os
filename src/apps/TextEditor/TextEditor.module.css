@@ -1,0 +1,359 @@
+.editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.tabBar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 8px 0;
+  background: var(--surface-sidebar);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px 7px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  border-bottom: none;
+  max-width: 180px;
+  flex-shrink: 0;
+  transition: background 100ms ease, color 100ms ease;
+}
+
+.tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.tab.active {
+  background: var(--surface-window-focused);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.tabName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dirtyDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.tabClose {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.tabClose:hover {
+  background: var(--surface-active);
+  color: var(--text-primary);
+}
+
+.newTabBtn {
+  width: 26px;
+  height: 26px;
+  margin-left: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.newTabBtn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.toolBtn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background 100ms ease, color 100ms ease;
+}
+
+.toolBtn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.toolBtn.active {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.findBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--surface-sidebar);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.findInput {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--surface-input);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  outline: none;
+  width: 160px;
+}
+
+.findInput:focus {
+  border-color: var(--accent);
+}
+
+.actionBtn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--surface-input);
+  border: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.actionBtn:hover {
+  background: var(--surface-hover);
+}
+
+.editorArea {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+.gutter {
+  width: 46px;
+  padding: 12px 8px 12px 4px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.08);
+  border-right: 1px solid var(--border-subtle);
+  overflow: hidden;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.textarea {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  overflow: auto;
+  tab-size: 2;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.sans {
+  font-family: var(--font-sans);
+}
+
+.nowrap {
+  white-space: pre;
+}
+
+.previewPane {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 20px 26px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  user-select: text;
+}
+
+.previewPane h1,
+.previewPane h2,
+.previewPane h3 {
+  margin: 14px 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.previewPane h1 {
+  font-size: 21px;
+}
+
+.previewPane h2 {
+  font-size: 16.5px;
+}
+
+.previewPane p {
+  margin: 0 0 10px;
+}
+
+.previewPane ul {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+}
+
+.previewPane code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-input);
+}
+
+.previewPane pre {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-sidebar);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.statusbar {
+  height: 24px;
+  padding: 0 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 16px;
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 420px;
+  max-height: 85%;
+  border-radius: var(--radius-md);
+  background: var(--surface-popover);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-popover);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fileList {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fileRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.fileRow:hover {
+  background: var(--surface-hover);
+}
+
+.fileRow.selected {
+  background: var(--accent-soft);
+}
+
+.primaryBtn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+}

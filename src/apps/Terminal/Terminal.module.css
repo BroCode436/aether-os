@@ -1,0 +1,82 @@
+.terminal {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 11, 18, 0.88);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 10px 14px;
+  overflow-y: auto;
+  cursor: text;
+}
+
+.line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.info {
+  color: #94a3b8;
+}
+
+.error {
+  color: #fb7185;
+}
+
+.success {
+  color: #34d399;
+}
+
+.dir {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.promptLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.promptPrefix {
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: text;
+}
+
+.promptUser {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.promptSep {
+  color: #64748b;
+}
+
+.promptPath {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.input {
+  flex: 1;
+  min-width: 60px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 0;
+  caret-color: var(--accent);
+}

@@ -1,0 +1,204 @@
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-height);
+  z-index: 9900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: var(--surface-topbar);
+  backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.brandBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  transition: background 110ms ease;
+}
+
+.brandBtn:hover,
+.brandBtn.active {
+  background: var(--surface-hover);
+}
+
+.logoDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, var(--accent), #a78bfa, #06b6d4, var(--accent));
+  box-shadow: 0 0 8px var(--accent-medium);
+}
+
+.menuTrigger {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background 110ms ease, color 110ms ease;
+}
+
+.menuTrigger:hover,
+.menuTrigger.active {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.appName {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.iconBtn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  position: relative;
+  transition: background 110ms ease, color 110ms ease;
+}
+
+.iconBtn:hover,
+.iconBtn.active {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.searchHint {
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.unreadBadge {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.clockBtn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  transition: background 110ms ease;
+}
+
+.clockBtn:hover,
+.clockBtn.active {
+  background: var(--surface-hover);
+}
+
+.dropdown {
+  position: fixed;
+  top: calc(var(--topbar-height) + 4px);
+  min-width: 215px;
+  padding: 5px;
+  border-radius: var(--radius-md);
+  background: var(--surface-popover);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-popover);
+  z-index: 9950;
+  animation: dropIn 110ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background 90ms ease;
+}
+
+.dropItem:hover:not(:disabled) {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dropItem:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.dropShortcut {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.dropItem:hover:not(:disabled) .dropShortcut {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.dropDivider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 6px;
+}
+
+@media (max-width: 640px) {
+  .searchHint {
+    display: none;
+  }
+}

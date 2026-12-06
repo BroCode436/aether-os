@@ -1,0 +1,119 @@
+.desktop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.wallpaperLayer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: background 300ms ease;
+}
+
+.wallpaperOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wallpaperOverlay svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.iconsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.desktopIcon {
+  position: absolute;
+  width: 84px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  transition: background 110ms ease, border-color 110ms ease;
+  cursor: default;
+}
+
+.desktopIcon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.desktopIcon.selected {
+  background: var(--accent-medium);
+  border-color: var(--accent-border);
+}
+
+.desktopIcon.dropTarget {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: scale(1.04);
+}
+
+.desktopIcon.dragging {
+  opacity: 0.88;
+  z-index: 50;
+}
+
+.iconGlyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+.iconLabel {
+  width: 100%;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--desktop-icon-text);
+  text-shadow: var(--desktop-icon-shadow);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.renameInput {
+  width: 78px;
+  padding: 2px 4px;
+  font-size: 11.5px;
+  text-align: center;
+  border-radius: 4px;
+  background: var(--surface-popover);
+  border: 1px solid var(--accent);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.marquee {
+  position: fixed;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 40;
+}
